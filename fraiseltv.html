@@ -1,0 +1,381 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vídeo RD Clips</title>
+  <style>
+    /* ======= ESTILOS GENERALES ======= */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+    }
+
+    header {
+      background-color: #202020;
+      padding: 15px;
+      text-align: center;
+      font-size: 1.8em;
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    main {
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* ======= FORMULARIO DE SUBIDA ======= */
+    .upload-section {
+      background-color: #181818;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .upload-section h2 {
+      margin-bottom: 10px;
+      color: #ff0000;
+    }
+
+    input[type="file"] {
+      background-color: #2a2a2a;
+      color: #fff;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #444;
+      width: 100%;
+      max-width: 400px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background-color: #ff0000;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #cc0000;
+    }
+
+    /* ======= LISTA DE VIDEOS ======= */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .video-card {
+      background-color: #181818;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      transition: transform 0.2s;
+    }
+
+    .video-card:hover {
+      transform: scale(1.03);
+    }
+
+    video {
+      width: 100%;
+      height: 180px;
+      border-radius: 8px;
+      background-color: #000;
+    }
+
+    .video-card p {
+      margin-top: 8px;
+      font-size: 0.9em;
+      color: #ccc;
+      text-align: center;
+    }
+
+    footer {
+      background-color: #202020;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.8em;
+      color: #aaa;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>🎬 Vídeo RD Clips</header>
+
+  <main>
+    <!-- Sección para subir videos -->
+    <section class="upload-section">
+      <h2>Sube tu video 🎥</h2>
+      <form action="subir.php" method="POST" enctype="multipart/form-data">
+        <input type="file" name="video" accept="video/mp4" required><br>
+        <button type="submit">Subir Video</button>
+      </form>
+    </section>
+
+    <!-- Sección para mostrar videos -->
+    <section>
+      <h2>📺 Mis Videos</h2>
+      <div class="video-grid">
+        <!-- Aquí se mostrarán los videos -->
+        <?php
+          // Muestra todos los videos subidos desde la carpeta "videos"
+          $carpeta = "videos/";
+          if (file_exists($carpeta)) {
+            $archivos = array_diff(scandir($carpeta), array('.', '..'));
+            foreach ($archivos as $archivo) {
+              echo "<div class='video-card'>
+                      <video controls>
+                        <source src='videos/$archivo' type='video/mp4'>
+                      </video>
+                      <p>$archivo</p>
+                    </div>";
+            }
+          } else {
+            echo "<p>No hay videos subidos aún.</p>";
+          }
+        ?>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Editado por FraiselTV Studios © 2025
+  </footer>
+
+</body>
+</html>
+<style>/* 🎨 Estilos generales del sitio */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: #0f0f0f;
+  color: #fff;
+}
+
+/* 🔺 Encabezado principal */
+header {
+  background-color: #ff0000;
+  padding: 15px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+/* 🔍 Barra superior (logo + nombre del sitio) */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #181818;
+  padding: 10px 15px;
+}
+.navbar h1 {
+  font-size: 22px;
+  color: #ff0000;
+}
+.navbar button {
+  background-color: #ff0000;
+  border: none;
+  padding: 10px 15px;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.navbar button:hover {
+  background-color: #cc0000;
+}
+
+/* 📦 Contenedor principal */
+.container {
+  padding: 20px;
+  text-align: center;
+}
+
+/* 🗂️ Cuadro para subir videos */
+.upload-box {
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 450px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+.upload-box h3 {
+  margin-bottom: 15px;
+  color: #ff0000;
+}
+input[type="file"] {
+  width: 90%;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 6px;
+  background-color: #222;
+  color: #ccc;
+  border: 1px solid #333;
+}
+button.upload-btn {
+  background: linear-gradient(90deg, #ff0000, #cc0000);
+  border: none;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+button.upload-btn:hover {
+  transform: scale(1.05);
+}
+
+/* 🎥 Galería de videos (cuando mostremos todos los subidos) */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+  padding: 0 10px;
+}
+.video-card {
+  background: #181818;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+.video-card:hover {
+  transform: scale(1.03);
+}
+.video-card video {
+  width: 100%;
+  border-radius: 10px;
+}
+.video-card h4 {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #ddd;
+}
+
+/* 🕶️ Mensajes de estado */
+#status {
+  margin-top: 10px;
+  color: #00ff88;
+}
+
+/* 📱 Adaptación a móviles */
+@media (max-width: 600px) {
+  header {
+    font-size: 20px;
+  }
+  .upload-box {
+    width: 90%;
+  }
+  .navbar h1 {
+    font-size: 18px;
+  }
+  .video-card h4 {
+    font-size: 13px;
+  }
+}
+</style><script>// 🔥 Conexión con Firebase
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getStorage, ref, uploadBytesResumable, getDownloadURL, listAll } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+// ⚙️ CONFIGURA AQUÍ TU PROYECTO (pon los datos reales de Firebase)
+const firebaseConfig = {
+  apiKey: "TU_API_KEY",
+  authDomain: "TU_DOMINIO.firebaseapp.com",
+  projectId: "TU_PROJECT_ID",
+  storageBucket: "TU_BUCKET.appspot.com",
+  messagingSenderId: "TU_MESSAGING_SENDER_ID",
+  appId: "TU_APP_ID"
+};
+
+// Inicializar Firebase
+const app = initializeApp(firebaseConfig);
+const storage = getStorage(app);
+
+// 🎥 Función para subir videos
+window.uploadVideo = function () {
+  const fileInput = document.getElementById('file');
+  const file = fileInput.files[0];
+  if (!file) {
+    alert("Por favor selecciona un video 🎬");
+    return;
+  }
+
+  const storageRef = ref(storage, 'videos/' + file.name);
+  const uploadTask = uploadBytesResumable(storageRef, file);
+
+  const status = document.getElementById("status");
+  status.innerText = "Subiendo... ⏳";
+
+  // 🟢 Progreso de subida
+  uploadTask.on('state_changed',
+    (snapshot) => {
+      const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+      status.innerText = "Subiendo... " + Math.floor(progress) + "%";
+    },
+    (error) => {
+      status.innerText = "❌ Error: " + error.message;
+    },
+    () => {
+      // ✅ Subida completa
+      getDownloadURL(uploadTask.snapshot.ref).then((url) => {
+        status.innerText = "✅ Video subido con éxito";
+        addVideoToGallery(url, file.name);
+      });
+    }
+  );
+};
+
+// 🎞️ Mostrar todos los videos subidos en la galería
+async function loadVideos() {
+  const gallery = document.getElementById('video-gallery');
+  gallery.innerHTML = "<p>Cargando videos... 🎬</p>";
+
+  const listRef = ref(storage, 'videos/');
+  try {
+    const res = await listAll(listRef);
+    gallery.innerHTML = "";
+    res.items.forEach(async (itemRef) => {
+      const url = await getDownloadURL(itemRef);
+      addVideoToGallery(url, itemRef.name);
+    });
+  } catch (err) {
+    gallery.innerHTML = "<p>No se pudieron cargar los videos 😞</p>";
+  }
+}
+
+// 🧱 Agregar video visualmente a la galería
+function addVideoToGallery(url, name) {
+  const gallery = document.getElementById('video-gallery');
+  const card = document.createElement('div');
+  card.classList.add('video-card');
+  card.innerHTML = `
+    <video src="${url}" controls></video>
+    <h4>${name}</h4>
+  `;
+  gallery.appendChild(card);
+}
+
+// 🔄 Cargar los videos al abrir la página
+window.onload = loadVideos;
+</script>
